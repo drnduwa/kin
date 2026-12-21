@@ -5,8 +5,23 @@ const withPWA = require('@ducanh2912/next-pwa').default({
   importScripts: ['/firebase-messaging-sw.js'],
 });
 
+// kinshasaflow.online now shows the new Kinshasa Flow app, which runs on Cloud Run in this same Firebase project.
+// The old site stays reachable at its own App Hosting address (…hosted.app), because these rules only apply to the domain.
+// The old payment, WhatsApp and cron routes stay here, so FlexPay, WhatsApp and the scheduler keep reaching the old code.
+const NEW_APP = 'https://kinshasa-flow-196367644911.europe-west1.run.app';
+const ON_DOMAIN = [{ type: 'host', value: '(www\\.)?kinshasaflow\\.online' }];
+const KEEP_OLD = 'api/(?:cron|drive-route|flash|fleet|flexpay|payment-callback|whatsapp)(?:/|$)';
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  async rewrites() {
+    return {
+      beforeFiles: [
+        { source: '/', has: ON_DOMAIN, destination: `${NEW_APP}/app.html` },
+        { source: `/:path((?!${KEEP_OLD}).+)`, has: ON_DOMAIN, destination: `${NEW_APP}/:path` },
+      ],
+    };
+  },
   /* config options here */
   images: {
     remotePatterns: [
