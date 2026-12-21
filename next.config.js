@@ -12,7 +12,7 @@ const NEW_APP = 'https://kinshasa-flow-196367644911.europe-west1.run.app';
 // App Hosting may pass the visitor's domain in Host or in X-Forwarded-Host, so both are checked.
 const DOMAIN = '(www\\.)?kinshasaflow\\.online(:\\d+)?';
 const ON_DOMAIN_WAYS = [[{ type: 'host', value: DOMAIN }], [{ type: 'header', key: 'x-forwarded-host', value: DOMAIN }]];
-const KEEP_OLD = 'api/(?:cron|drive-route|flash|fleet|flexpay|payment-callback|whatsapp|kf-host)(?:/|$)';
+const KEEP_OLD = 'api/(?:cron|drive-route|flash|fleet|flexpay|payment-callback|whatsapp)(?:/|$)';
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
